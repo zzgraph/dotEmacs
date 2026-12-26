@@ -54,6 +54,14 @@ if [[ ! -e $EMACS_CONFIGURATION_FOLDER/personal/custom.el ]]; then
     touch "$EMACS_CONFIGURATION_FOLDER/personal/custom.el"
 fi
 
+# Remove broken links left behind by files moved to misc/legacy/.
+for link in "$EMACS_CONFIGURATION_FOLDER"/misc/*.el; do
+    if [[ -L $link && ! -e $link ]]; then
+        rm "$link"
+        echo "Removed stale link $link"
+    fi
+done
+
 for file in "$SCRIPT_DIR"/misc/*.el; do
     install_link "$file" "$EMACS_CONFIGURATION_FOLDER/misc/$(basename "$file")"
 done

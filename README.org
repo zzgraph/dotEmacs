@@ -18,10 +18,11 @@ Active modules:
 - =googleTranslateInit.el=: Google Translate keys and window rule.
 - =gptelInit.el=: GPTel defaults and Gemini backend.
 
-The other =.el= files in =misc/= are kept as reference configurations for
-packages that are not installed or not used anymore, including heavy
-packages such as bbdb, mu4e, cider, gnus, and slime. They are not loaded by
-=init.el= and their packages are not installed.
+The other =.el= files are kept in =misc/legacy/= as reference
+configurations for packages that are not installed or not used anymore,
+including heavy packages such as bbdb, mu4e, cider, gnus, and slime. They
+are not loaded by =init.el=, not linked by =install.sh=, and their packages
+are not installed.
 
 * Secrets
 API keys live in =~/.config/emacs/personal/secrets.el=, which is ignored by

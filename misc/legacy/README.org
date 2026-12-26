@@ -1,0 +1,13 @@
+* Legacy configuration files
+
+These files are reference configurations for packages that are no longer
+installed or used (Ivy, Helm, Company, Cider, Gnus, mu4e, bbdb, Slime,
+Elfeed, etc.). They are kept for reference only.
+
+- Nothing in this folder is loaded by =init.el=.
+- =install.sh= does not link these files into the active config directory.
+- Packages referenced here are not part of =zzgraph/packages= in
+  =../packagesInit.el=.
+
+To revive a module, move it back to =misc/=, add the required packages to
+=packagesInit.el=, and add the corresponding =(require ...)= to =init.el=.
