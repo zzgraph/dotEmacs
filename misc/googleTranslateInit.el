@@ -1,16 +1,19 @@
-;;; googleTranslateInit.el --- Configuration to use google translate package
+;;; googleTranslateInit.el --- Google Translate configuration -*- lexical-binding: t; -*-
 ;;; Commentary:
-;; 
-
 ;;; Code:
 
-(require 'google-translate)
-(require 'google-translate-smooth-ui)
-
-
-(setq google-translate-translation-directions-alist
-      '(("en" . "fa") ("fa" . "en") ("fr" . "en") ("en". "fr") ("fr" . "fa") ("fa" . "fr")))
-
+(use-package google-translate
+  :config
+  (require 'google-translate-default-ui)
+  (setq google-translate-default-source-language "en"
+        google-translate-default-target-language "fa")
+  (global-set-key (kbd "C-c t") #'google-translate-at-point)
+  (global-set-key (kbd "C-c T") #'google-translate-query-translate)
+  (add-to-list 'display-buffer-alist
+               '((derived-mode . google-translate-mode)
+                 (display-buffer-reuse-mode-window display-buffer-below-selected)
+                 (dedicated . t)
+                 (window-height . 0.25))))
 
 (provide 'googleTranslateInit)
 ;;; googleTranslateInit.el ends here

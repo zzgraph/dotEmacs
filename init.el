@@ -1,4 +1,4 @@
-;;; init.el --- Main Configuration for Emacs
+;;; init.el --- Main Configuration for Emacs -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -7,72 +7,29 @@
 (defvar personal-settings-folder
   (expand-file-name "personal" user-emacs-directory))
 
-;; Set a custom custom-file for Emacs own customize system
+;; Emacs' own customize settings and private secrets live in personal/.
 (setq custom-file
       (expand-file-name "custom.el" personal-settings-folder))
 
 (make-directory personal-settings-folder t)
 (load custom-file t t)
+(load (expand-file-name "secrets.el" personal-settings-folder) t t)
 
 (add-to-list 'load-path misc-settings-folder)
 
-(setq browse-url-browser-function 'eww-browse-url)
-
+;; Active configuration modules. The other files in misc/ are kept as
+;; reference configurations for packages that are not installed or used
+;; anymore; they are intentionally not loaded here.
 (require 'personal)
 (require 'packagesInit)
 (require 'customFacesInit)
-;; (require 'idoInit)
-(require 'functionsInit)
-(require 'engineInit)
-(require 'linumInit)
-(require 'interface)
-(require 'modeLineInit)
-(require 'orgmodeInit)
-(require 'projectileInit)
-;; (require 'autocompleteInit)
-
-(require 'pythonInit)
-(require 'magitInit)
-(require 'virtualenvwrapperInit)
-(require 'yasInit)
-(require 'flycheckInit)
+(require 'generalInit)
+(require 'uiInit)
+(require 'completionInit)
 (require 'googleTranslateInit)
-;; (require 'keyboardMacros)
-(require 'bbdbInit)
-(require 'eshellInit)
-(require 'messageInit)
-;; (require 'helmInit)
-(require 'ivyInit)
-(require 'flyspellInit)
-(require 'slimeInit)
-(require 'gnusInit)
-(require 'companyInit)
-(require 'diminishInit)
-(require 'pareditInit)
-(require 'eldocInit)
-;; (require 'ciderInit)
-;; (require 'clojureInit)
-(require 'undoTreeInit)
-(require 'anzuInit)
-(require 'rustInit)
-(require 'skewerInit)
-(require 'webInit)
-(require 'emmetInit)
-(require 'diredInit)
-(require 'ng2-mode)
-(require 'jsInit)
-(require 'editorConfigInit)
-(require 'shellPopInit)
-(require 'shellInit)
-;(require 'gitGutterInit)
-(require 'editorInit)
-(require 'neoTreeInit)
-(require 'markDownInit)
-(require 'torrentsInit)
-(require 'elfeedInit)
-(require 'keyBindings)
-(require 'keychain-environment)
+(require 'gptelInit)
 
 (provide 'init)
-;;; init.el ends Here
+;;; init.el ends here
+
 (put 'upcase-region 'disabled nil)

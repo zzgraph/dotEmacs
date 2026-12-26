@@ -1,19 +1,40 @@
 * What is in this repo
-My personal Emacs configuration files and settings.
+My personal Emacs configuration files and settings, tested with Emacs 31.1.
 
-* The structure of configuration files
-All settings are nested in a folder called =misc= and named based on
-context. Those files are required by =init.el=. Each package-specific
-setting stays in its own file conventionally named =packageInit.el=.
-Private settings and the Emacs =custom-file= live in =personal/=, which
-is created by the installer and ignored by git.
+* Structure
+=early-init.el= configures package archives before package.el starts.
+=init.el= defines the configuration folders, loads the private files from
+=personal/=, and requires only the active modules from =misc/=.
+
+Active modules:
+- =personal.el=: name, email addresses, and PATH additions.
+- =packagesInit.el=: installs the small list of packages that are actually
+  used (vertico, orderless, marginalia, doom-modeline, gruvbox-theme,
+  google-translate, gptel, typescript-mode) with =use-package=.
+- =customFacesInit.el=: Persian fonts and fixed/variable pitch faces.
+- =generalInit.el=: history, recent files, input method, whitespace.
+- =uiInit.el=: theme, doom-modeline, frame and chrome settings.
+- =completionInit.el=: vertico, orderless, and marginalia.
+- =googleTranslateInit.el=: Google Translate keys and window rule.
+- =gptelInit.el=: GPTel defaults and Gemini backend.
+
+The other =.el= files in =misc/= are kept as reference configurations for
+packages that are not installed or not used anymore, including heavy
+packages such as bbdb, mu4e, cider, gnus, and slime. They are not loaded by
+=init.el= and their packages are not installed.
+
+* Secrets
+API keys live in =~/.config/emacs/personal/secrets.el=, which is ignored by
+git. Copy =misc/secrets.el.example= there, fill in the keys, and run
+=chmod 600 ~/.config/emacs/personal/secrets.el=. The file may set
+=zzgraph/gemini-api-key= and =gptel-api-key=.
 
 * Installation
 Requirements: Emacs 27 or newer, bash, and git.
 
 Run =bash install.sh= from the repository root. The script:
 
-- links =init.el= and every =misc/*.el= file into
+- links =early-init.el=, =init.el=, and every =misc/*.el= file into
   =${XDG_CONFIG_HOME:-$HOME/.config}/emacs/=,
 - creates the =personal/= directory and an empty =personal/custom.el=
   when they do not exist,
@@ -23,10 +44,9 @@ Run =bash install.sh= from the repository root. The script:
 Existing regular files are backed up with a =.bak= suffix; existing
 symlinks are replaced.
 
-On first start Emacs installs the packages listed in
-=misc/packagesInit.el= from GNU ELPA, nongnu ELPA, and MELPA. This needs
-network access; failed package installations are reported in =*Messages*=
-and do not stop startup.
+On first start Emacs installs the active packages from GNU ELPA, nongnu
+ELPA, and MELPA. This needs network access; failed package installations
+are reported in =*Messages*= and do not stop startup.
 
 * TODO?
 See the [[./TODO.org][TODO File]].

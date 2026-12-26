@@ -1,6 +1,5 @@
-;;; personal.el --- My personal information stays here
+;;; personal.el --- My personal information stays here -*- lexical-binding: t; -*-
 ;;; Commentary:
-;; 
 ;;; Code:
 (setq user-mail-address "zzgraph@gmail.com"
       user-full-name    "Shahab Shahsavari Alavidjeh")

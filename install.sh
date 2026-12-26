@@ -47,6 +47,7 @@ if [[ -e $HOME/.emacs || -L $HOME/.emacs ]]; then
 fi
 
 mkdir -p "$EMACS_CONFIGURATION_FOLDER/misc" "$EMACS_CONFIGURATION_FOLDER/personal"
+install_link "$SCRIPT_DIR/early-init.el" "$EMACS_CONFIGURATION_FOLDER/early-init.el"
 install_link "$SCRIPT_DIR/init.el" "$EMACS_CONFIGURATION_FOLDER/init.el"
 
 if [[ ! -e $EMACS_CONFIGURATION_FOLDER/personal/custom.el ]]; then
