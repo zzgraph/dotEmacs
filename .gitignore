@@ -5,9 +5,7 @@
 *.swp
 ac-comphist.dat
 auto-save-list/
-elpa/*
-!elpa/emacs-theme-gruvbox
-!elpa/emacs-theme-gruvbox/*
+elpa/
 eshell
 ido.last
 projectile-bookmarks.eld

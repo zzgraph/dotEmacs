@@ -2,21 +2,17 @@
 ;;; Commentary:
 ;;; Code:
 
+(defvar misc-settings-folder
+  (expand-file-name "misc" user-emacs-directory))
+(defvar personal-settings-folder
+  (expand-file-name "personal" user-emacs-directory))
 
-(require 'secrets)
-
-(defvar misc-settings-folder)
-(setq misc-settings-folder
-      (expand-file-name "misc" user-emacs-directory))
-(defvar personal-settings-folder)
-(setq personal-settings-folder
-      (expand-file-name "personal" user-emacs-directory))
-;; (add-to-list 'custom-theme-load-path "~/.emacs.d/elpa/emacs-theme-gruvbox")
 ;; Set a custom custom-file for Emacs own customize system
 (setq custom-file
       (expand-file-name "custom.el" personal-settings-folder))
 
-(load custom-file)
+(make-directory personal-settings-folder t)
+(load custom-file t t)
 
 (add-to-list 'load-path misc-settings-folder)
 

@@ -1,10 +1,32 @@
 * What is in this repo
-my personal emacs configuration files and settings.
+My personal Emacs configuration files and settings.
+
 * The structure of configuration files
-all settings are nested in a folder called misc and named based on
-context, those files are getting called by init.el, it might be
-changed in future and I migrate to use org-babel and store all the
-settings in a single org file, but for now every package specific
-setting stays on a single file conventionally named =packageInit.el=
+All settings are nested in a folder called =misc= and named based on
+context. Those files are required by =init.el=. Each package-specific
+setting stays in its own file conventionally named =packageInit.el=.
+Private settings and the Emacs =custom-file= live in =personal/=, which
+is created by the installer and ignored by git.
+
+* Installation
+Requirements: Emacs 27 or newer, bash, and git.
+
+Run =./install.sh= from the repository root. The script:
+
+- links =init.el= and every =misc/*.el= file into
+  =${XDG_CONFIG_HOME:-$HOME/.config}/emacs/=,
+- creates the =personal/= directory and an empty =personal/custom.el=
+  when they do not exist,
+- links =emacs.service= into the systemd user directory and
+  =emacsclient.desktop= into the applications directory.
+
+Existing regular files are backed up with a =.bak= suffix; existing
+symlinks are replaced.
+
+On first start Emacs installs the packages listed in
+=misc/packagesInit.el= from GNU ELPA, nongnu ELPA, and MELPA. This needs
+network access; failed package installations are reported in =*Messages*=
+and do not stop startup.
+
 * TODO?
-see the [[./TODO.org][TODO File]]
+See the [[./TODO.org][TODO File]].

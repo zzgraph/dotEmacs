@@ -111,9 +111,6 @@
 	simple-httpd
 	web-mode
 	impatient-mode
-	less-css-mode
-	ac-html-csswatcher
-	ac-html-bootstrap
 	restclient
 	sws-mode
 	jade-mode
@@ -179,11 +176,17 @@
 	keychain-environment))
 
 (unless package-archive-contents
-  (package-refresh-contents))
+  (condition-case err
+      (package-refresh-contents)
+    (error (message "Could not refresh package archives: %s"
+                    (error-message-string err)))))
 
 (dolist (package zzgraph/packages)
   (unless (package-installed-p package)
-    (package-install package)))
+    (condition-case err
+        (package-install package)
+      (error (message "Could not install package %s: %s"
+                      package (error-message-string err))))))
 
 (provide 'packagesInit)
 ;;; packagesInit.el ends here
