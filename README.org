@@ -11,7 +11,7 @@ is created by the installer and ignored by git.
 * Installation
 Requirements: Emacs 27 or newer, bash, and git.
 
-Run =./install.sh= from the repository root. The script:
+Run =bash install.sh= from the repository root. The script:
 
 - links =init.el= and every =misc/*.el= file into
   =${XDG_CONFIG_HOME:-$HOME/.config}/emacs/=,
